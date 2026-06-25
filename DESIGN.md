@@ -768,7 +768,7 @@ antdv-style
 
 ### 14.2 token 映射
 
-默认情况下，从 antdv token 中提取：
+`antdv-style` 可以在自身集成层从 antdv token 中提取断点：
 
 ```ts
 {
@@ -781,25 +781,20 @@ antdv-style
 }
 ```
 
-但 antd 的 xs 语义比较特殊，因此应单独封装：
-
-```ts
-createAntdResponsive(token)
-```
-
-不要让通用 core 背 antd 历史语义。
+但这属于 `antdv-style` 的外部集成逻辑，不应该进入 `web-responsive` core。
 
 ### 14.3 配置优先级
 
 建议优先级：
 
 ```txt
-ThemeProvider responsive.breakpoints
-  > createInstance responsive.breakpoints
-  > antdv token
-  > antd preset
-  > web-responsive defaultBreakpoints
+ThemeProvider responsive options
+  > createInstance responsive options
+  > antv-style generated preset from antdv token
+  > web-responsive library defaults
 ```
+
+其中 generated preset 由 `antdv-style` 自己用 `defineResponsivePreset` 创建，`web-responsive` 不内置 antd preset。
 
 ### 14.4 现有 API 兼容
 
@@ -835,7 +830,7 @@ responsive.object(...)
 6. `createResponsiveObserver`
 7. SSR-safe observer
 8. matchMedia 注入
-9. antd preset
+9. `defineResponsivePreset` 与 preset 合并机制
 10. 基础测试与类型测试
 
 暂缓：
@@ -878,7 +873,7 @@ responsive.object(...)
 
 - 自定义断点排序
 - 默认断点
-- antd preset
+- preset 机制与用户配置覆盖
 - `up / down / below / only / between` 边界
 - 最小断点和最大断点
 - `unit`
