@@ -1,39 +1,16 @@
 {
-  "name": "web-responsive",
+  "name": "web-responsive-workspace",
   "version": "0.0.0",
-  "description": "Framework-agnostic responsive system for Web UI",
+  "private": true,
   "type": "module",
-  "license": "MIT",
-  "author": "darkingtail",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/darkingtail/web-responsive.git"
-  },
-  "files": [
-    "dist"
-  ],
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
+  "packageManager": "pnpm@11.7.0",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @web-responsive/docs dev",
+    "test": "pnpm --filter web-responsive test",
+    "typecheck": "pnpm -r typecheck"
   },
-  "keywords": [
-    "responsive",
-    "breakpoints",
-    "media-query",
-    "matchMedia",
-    "css-in-js",
-    "web"
-  ],
   "devDependencies": {
-    "@types/node": "^22.10.0",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
   }
